@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nir Abta Portfolio</title>
+<meta name="description" content="Nir Abta, visual communication designer. Branding, editorial, packaging and illustration.">
+<meta property="og:title" content="Nir Abta, Visual Communication Designer">
+<meta property="og:description" content="Brand and visual designer. Branding, UX/UI and print.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Cormorant+Garamond:ital,wght@1,700&family=Pinyon+Script&family=Bodoni+Moda:ital,wght@1,700&display=swap">
+<style>
+/* Layout: oversized name → project index (hover preview) → edge-to-edge cover grid.
+   Project pages read like a magazine spread: huge title, meta rail, lead, justified image rows. */
+:root{
+  --paper:#ffffff;
+  --ink:#111110;
+  --mute:#8a8a86;
+  --line:#e6e6e3;
+  --wash:#f4f4f2;
+  --display:"Bricolage Grotesque","Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --mono:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --gut:max(16px, 2.2vw);
+  --gap:clamp(6px, .8vw, 12px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;
+  font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{padding-left:max(var(--gut), env(safe-area-inset-left,0px));padding-right:max(var(--gut), env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.bar.scrolled{border-bottom-color:var(--line)}
+.bar-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:14px;gap:16px}
+.bar .brand{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:-.02em;justify-self:start}
+body.home .bar .mid{visibility:hidden}
+body.splashing .bar .brand{opacity:0}
+.bar .mid{color:var(--mute)}
+.bar nav{justify-self:end;display:flex;gap:20px}
+.bar nav a{position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.bar nav a:hover::after,.bar nav a[aria-current="page"]::after{transform:scaleX(1)}
+
+/* ---------- home: name ---------- */
+.hero{padding-block:clamp(24px,5vw,80px) clamp(40px,6vw,96px)}
+.name{font-family:var(--display);font-weight:700;font-optical-sizing:auto;
+  font-size:clamp(64px, 15vw, 270px);line-height:.84;letter-spacing:-.045em;margin:0;display:flex;gap:.2em;flex-wrap:wrap}
+.name .w{display:inline-flex;overflow:hidden;padding-bottom:.06em}
+.name .ch{display:inline-block;transform:translateY(0)}
+.js .name .ch{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*45ms + 80ms)}
+@keyframes rise{from{transform:translateY(105%)}to{transform:translateY(0)}}
+.sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:clamp(18px,2.4vw,34px)}
+.sub p{margin:0;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.015em;line-height:1.15;flex:0 0 calc((100% - var(--gap)) / 2);min-width:0;text-wrap:pretty}
+@media (max-width:600px){.sub p{flex-basis:100%}}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px solid var(--ink);border-radius:999px;padding:5px 12px 4px}
+
+/* ---------- home: grid ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.card{display:block;min-width:0}
+.card .ph{overflow:hidden;background:var(--wash);aspect-ratio:4/5}
+.card .ph img,.card .ph video{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card .ph video.contain{object-fit:contain}
+.card:hover .ph img,.card:hover .ph video{transform:scale(1.035)}
+.card .cap b{font-family:var(--display);font-weight:700;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.025em;line-height:1.1}
+.card .cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px 26px}
+.card .cap b{font-weight:500;letter-spacing:-.01em}
+.card .cap span{color:var(--mute)}
+
+/* ---------- split project layout ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(24px,3vw,48px) 0;align-items:start}
+.sp-l{position:sticky;top:calc(env(safe-area-inset-top,0px) + 64px);max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin;padding-bottom:24px}
+.sp-in{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(40px,6vw,96px);min-height:calc(100vh - 64px - clamp(24px,3vw,48px) - 24px);padding-top:calc(var(--lab-h) + var(--gap))}
+.sp-bottom{display:flex;flex-direction:column;gap:clamp(24px,2.6vw,40px)}
+.sp-title{font-family:var(--display);font-weight:800;font-size:clamp(44px,5.6vw,104px);line-height:.88;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.sp-details{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start}
+.sp-details h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.sp-details dl{margin:0;display:grid;grid-template-columns:max-content max-content;column-gap:clamp(28px,3vw,48px);width:max-content;max-width:100%}
+.sp-details dl > div{position:relative;grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding-block:7px;font-size:14px}
+.sp-details dl > div + div::before{content:"";position:absolute;top:0;left:16.67%;right:16.67%;height:1px;background:var(--line)}
+.sp-details dt{color:var(--mute)}
+.sp-details dd{margin:0}
+.sp-lead{margin:0;font-size:14.5px;line-height:1.55;color:color-mix(in srgb, var(--ink) 82%, var(--paper))}
+.sp-texts{display:grid;align-items:start;transition:height .6s var(--ease);overflow:hidden}
+.sp-texts > *{grid-area:1/1;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.sp-texts .sp-t2{opacity:0;transform:translateY(16px);pointer-events:none}
+.sp-texts[data-step="2"] .sp-t1{opacity:0;transform:translateY(-16px);pointer-events:none}
+.sp-texts[data-step="2"] .sp-t2{opacity:1;transform:none;pointer-events:auto}
+.sp-body{display:grid;gap:.85em}
+.sp-end{display:none!important;border-top:1px solid var(--ink);padding-top:14px}
+.sp-end .mono{color:var(--mute);margin-bottom:6px}
+.sp-body p{margin:0;font-size:14.5px;line-height:1.55;color:color-mix(in srgb, var(--ink) 82%, var(--paper))}
+.sp-next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:14px}
+.sp-next .mono{color:var(--mute)}
+.sp-next b{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.4vw,40px);letter-spacing:-.03em;transition:transform .4s var(--ease)}
+.sp-next:hover b{transform:translateX(-8px)}
+.sp-r{display:grid;gap:clamp(48px,6vw,96px)}
+.sp-sec{display:grid;gap:var(--gap)}
+.split{--lab-h:24px}
+.sp-lab{display:flex;justify-content:space-between;align-items:flex-start;height:var(--lab-h);color:var(--mute)}
+.sp-m{background:var(--wash)}
+.sp-m img,.sp-m video{width:100%;height:auto}
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .sp-l{position:static;max-height:none;overflow:visible}
+  .sp-in{min-height:0}
+  .sp-texts{display:block;height:auto!important}
+  .sp-texts > *{opacity:1!important;transform:none!important}
+  .sp-texts .sp-t2{display:none}
+  .sp-end{display:grid!important}
+}
+
+/* ---------- home reel ---------- */
+@media (min-width:901px){
+  .intro-cue{bottom:72px}
+  body.home footer{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:15;background:color-mix(in srgb, var(--paper) 90%, transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body.home footer .foot{padding-block:12px}
+}
+.intro{position:relative;z-index:21;pointer-events:none;height:calc(100vh - 64px);height:calc(100svh - 64px);display:flex;align-items:center}
+.intro-in{width:100%;text-align:center}
+.intro .nm{display:inline-flex;gap:.2em;transform-origin:0 0;will-change:transform}
+.intro-sub{will-change:transform,opacity}
+.intro .name{justify-content:center}
+.intro .name{font-size:var(--fit,18vw)}
+.intro-sub{margin:clamp(16px,2vw,28px) auto 0;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.015em;line-height:1.15;max-width:calc((100% - var(--gap)) / 2);text-wrap:pretty}
+.intro-cue{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;color:var(--mute);transition:opacity .3s}
+@media (max-width:600px){.intro-sub{max-width:none}}
+.reel{position:relative}
+.reel-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,2vw,32px);align-items:center;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden;padding-bottom:46px}
+.reel-l,.reel-r{display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.reel-l ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.reel-l a{display:inline-block;font-family:var(--display);font-weight:700;font-size:clamp(15px,1.15vw,18px);letter-spacing:-.015em;color:var(--mute);line-height:1.3;transition:color .35s var(--ease),font-size .5s var(--ease)}
+.reel-l a:hover{color:var(--ink)}
+.reel-l a.on{font-weight:800;font-size:clamp(26px,2.4vw,40px);letter-spacing:-.035em;color:var(--ink);line-height:1;padding-block:6px}
+.reel-c{align-self:stretch;position:relative}
+.reel-track{position:absolute;inset:0;--g:clamp(14px,1.6vw,24px)}
+.reel-it{position:absolute;left:0;right:0;top:50%;margin-top:calc(var(--H,300px) / -2);display:block;transform-origin:50% 50%;
+  transition:transform .9s cubic-bezier(.65,0,.2,1);will-change:transform;backface-visibility:hidden}
+.reel-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--wash)}
+.reel-ph img,.reel-ph video{width:100%;height:100%;object-fit:cover;transition:filter .7s var(--ease)}
+.reel-it:not(.on) .reel-ph img,.reel-it:not(.on) .reel-ph video{filter:grayscale(.35)}
+.reel-n{position:absolute;bottom:0;color:var(--ink);font-size:11px;transform:scale(var(--inv,1));transition:transform .9s cubic-bezier(.65,0,.2,1)}
+.reel-n.l{right:calc(100% + 10px);transform-origin:100% 100%}
+.reel-n.r{left:calc(100% + 10px);transform-origin:0 100%}
+.reel-r{justify-self:end;width:100%;max-width:340px}
+.reel-r-in{display:grid}
+.reel-d{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.reel-d.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
+.reel-d dl{margin:0 0 18px}
+.reel-d dl > div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);column-gap:clamp(20px,2vw,32px);padding-block:6px}
+.reel-d dt{color:var(--mute)}
+.reel-d dd{margin:0;text-transform:none;font-family:var(--body);font-size:13px;letter-spacing:0}
+.reel-go{border-bottom:1px solid var(--ink);padding-bottom:2px}
+@media (min-width:901px){html.lockhome,html.lockhome body{overflow:hidden;overscroll-behavior:none}}
+@media (max-width:900px){
+  .reel-stage{height:auto;display:block;overflow:visible;padding-bottom:0}
+  .reel-l,.reel-r{display:none}
+  .reel-track{position:static;display:flex;flex-direction:column;gap:28px}
+  .reel-it{position:static;margin-top:0;transform:none!important}
+  .reel-it::after{content:attr(aria-label);display:block;padding-top:10px;font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.025em}
+  .reel-n{display:none}
+  .reel-it:not(.on) .reel-ph img,.reel-it:not(.on) .reel-ph video{filter:none}
+}
+
+/* ---------- splash: name rises, then flies into the bar ---------- */
+.splash{position:fixed;inset:0;z-index:40;display:grid;place-items:center;cursor:pointer}
+.splash-bg{position:absolute;inset:0;background:var(--paper);transition:opacity .75s var(--ease)}
+.splash-in{position:relative;width:100%;text-align:center;padding-inline:max(var(--gut), env(safe-area-inset-left,0px))}
+.splash .name{justify-content:center;font-size:var(--fit,18vw)}
+.splash .nm{display:inline-flex;gap:.2em;transform-origin:0 0;transition:transform 1.05s cubic-bezier(.7,0,.18,1);will-change:transform}
+.splash-sub{margin:clamp(16px,2vw,28px) auto 0;font-size:clamp(18px,1.9vw,28px);letter-spacing:-.015em;line-height:1.15;max-width:calc((100% - var(--gap)) / 2);text-wrap:pretty;
+  opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.splash.sub-on .splash-sub{opacity:1;transform:none}
+.splash.fly .splash-sub{opacity:0;transform:translateY(-14px);transition-duration:.35s}
+.splash.fly .splash-bg{opacity:0;transition-delay:.3s}
+.splash.fly{pointer-events:none}
+@media (max-width:600px){.splash-sub{max-width:none}}
+/* letters rise one after another, each one leading the next */
+.splash .name .ch{transform-origin:0 100%;animation:riseWave 1.05s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*95ms + 150ms)}
+@keyframes riseWave{0%{transform:translateY(115%) rotate(9deg)}60%{transform:translateY(-4%) rotate(-1deg)}100%{transform:none}}
+
+/* ---------- footer ---------- */
+footer{margin-top:clamp(60px,9vw,140px);border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:18px 28px;color:var(--mute)}
+.foot button{all:unset;cursor:pointer;color:var(--ink)}
+.foot button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- project page ---------- */
+.p-head{padding-block:clamp(28px,5vw,80px) clamp(24px,3.5vw,48px)}
+.p-title{font-family:var(--display);font-weight:800;font-optical-sizing:auto;font-size:clamp(56px,13vw,240px);
+  line-height:.84;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.p-meta{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,56px);padding-top:14px;border-top:1px solid var(--ink)}
+.p-meta dl{margin:0;grid-column:span 2;display:grid;gap:4px;align-content:start}
+.p-meta dt{color:var(--mute)}
+.p-meta dd{margin:0}
+.p-lead{grid-column:5 / -1;margin:0;font-size:clamp(19px,1.75vw,27px);line-height:1.3;letter-spacing:-.012em;text-wrap:pretty}
+.media{display:grid;gap:var(--gap)}
+.row{display:flex;gap:var(--gap);align-items:flex-start}
+.row > .m{flex:var(--ar) 1 0;min-width:0;background:var(--wash);overflow:hidden}
+.row > .m img,.row > .m video{width:100%;height:auto}
+.row.solo{justify-content:flex-start}
+.row.solo.tall > .m{flex:0 0 auto;width:min(58%, 900px)}
+.row.solo.tall.r{justify-content:flex-end}
+.row.solo.tall.c{justify-content:center}
+.p-hero{width:100%;height:min(88vh, calc((100vw - 2 * var(--gut)) / var(--ar)));background:var(--wash);overflow:hidden}
+.p-hero img,.p-hero video{width:100%;height:100%;object-fit:contain}
+.p-sec{margin-top:clamp(56px,8vw,130px)}
+.p-head + .p-sec{margin-top:0}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:14px;margin-bottom:clamp(18px,2.4vw,36px)}
+.sec-h h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,48px);letter-spacing:-.035em;line-height:1}
+.sec-h .mono{color:var(--mute)}
+.row.solo.tall > .m{width:min(46%, 760px)}
+.essay{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;padding-block:clamp(48px,7vw,110px)}
+.essay .lab{grid-column:1 / span 3;color:var(--mute)}
+.essay .txt{grid-column:5 / span 6;display:grid;gap:1.05em}
+.essay p{margin:0;font-size:17px;line-height:1.6;max-width:62ch;text-wrap:pretty}
+.next{display:block;margin-top:clamp(60px,9vw,140px);border-top:1px solid var(--ink);padding-top:14px}
+.next .lab{display:flex;justify-content:space-between;color:var(--mute)}
+.next .nt{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:clamp(14px,2vw,28px)}
+.next .nt h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,8vw,140px);line-height:.88;letter-spacing:-.045em;margin:0;text-wrap:balance;transition:transform .5s var(--ease)}
+.next:hover .nt h2{transform:translateX(10px)}
+.next .nt img{width:clamp(90px,14vw,220px);aspect-ratio:4/5;object-fit:cover;flex:none}
+
+/* reveal: content is visible at rest; JS only adds a gentle entrance for media below the fold */
+.rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.pre{opacity:0;transform:translateY(28px)}
+.view{animation:fade .45s var(--ease)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- about ---------- */
+.ab-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px);padding-block:clamp(32px,6vw,96px) 0;align-items:center}
+.ab-ph{margin:0;background:var(--wash)}
+.ab-ph img{width:100%;height:auto;filter:grayscale(1)}
+.ab-hi{font-family:var(--display);font-weight:800;font-size:clamp(64px,10vw,180px);line-height:.85;letter-spacing:-.05em;margin:0}
+.wave{display:inline-block;color:var(--ink)}
+.ab-lead{font-family:var(--display);font-weight:600;font-size:clamp(24px,2.6vw,42px);line-height:1.08;letter-spacing:-.025em;margin:clamp(18px,2vw,30px) 0 0;max-width:20ch;text-wrap:balance}
+.ab-body{display:grid;gap:.9em;margin-top:clamp(22px,3vw,40px);max-width:56ch}
+.ab-body p{margin:0;font-size:clamp(17px,1.25vw,19px);line-height:1.55;text-wrap:pretty}
+.ab-love{margin-top:clamp(60px,8vw,130px);border-block:1px solid var(--ink);padding-block:clamp(22px,3vw,44px);display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.28em;
+  font-size:clamp(48px,8.5vw,150px);line-height:1;letter-spacing:-.045em;overflow:hidden}
+.love-i{font-family:var(--display);font-weight:700}
+.love-w{display:inline-block;min-height:1.1em}
+#love-word{display:inline-block;transition:transform .28s cubic-bezier(.6,0,.4,1),opacity .28s}
+#love-word.out{transform:translateY(-60%);opacity:0}
+#love-word.in{transform:translateY(60%);opacity:0;transition:none}
+.ab-tools{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(56px,7vw,110px)}
+.ab-tools h2{grid-column:1 / span 4;margin:0;font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.03em;line-height:1}
+.ab-tools ul{grid-column:5 / -1;list-style:none;margin:0;padding:0;display:grid}
+.ab-tools li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-block:14px;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em;transition:padding .35s var(--ease)}
+.ab-tools li:last-child{border-bottom:1px solid var(--line)}
+.ab-tools li .mono{color:var(--mute)}
+.ab-tools li:hover{padding-left:10px}
+.ab-contact{padding-top:clamp(48px,7vw,110px);display:grid;justify-items:start;gap:16px}
+.ab-say{margin:0;font-size:clamp(18px,1.6vw,24px);letter-spacing:-.01em}
+.ab-mail{font-family:var(--display);font-weight:800;font-size:clamp(30px,6.4vw,120px);letter-spacing:-.045em;line-height:.95;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.12em;text-decoration-color:transparent;transition:text-decoration-color .3s}
+.ab-mail:hover{text-decoration-color:currentColor}
+.ab-copy{all:unset;cursor:pointer;border:1px solid var(--ink);border-radius:999px;padding:7px 14px 6px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+.ab-copy:hover{background:var(--ink);color:var(--paper)}
+.ab-copy:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- transition ---------- */
+#app.slide-out{transform:translateX(calc(var(--dir,1) * -12vw));opacity:0;transition:transform .42s cubic-bezier(.7,0,.3,1),opacity .42s}
+#app.slide-in{animation:slidein .56s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slidein{from{transform:translateX(calc(var(--dir,1) * 14vw));opacity:0}to{transform:none;opacity:1}}
+
+@media (max-width:820px){
+  .ab-tools h2,.ab-tools ul{grid-column:1 / -1}
+  .ab-top{grid-template-columns:1fr}
+  .ab-ph{max-width:420px}
+  .bar .mid{display:none}
+  .bar-in{grid-template-columns:1fr auto}
+  .p-meta dl{grid-column:span 6}
+  .p-lead{grid-column:1 / -1;margin-top:8px}
+  .essay .lab{grid-column:1 / -1}
+  .essay .txt{grid-column:1 / -1}
+  .row.solo.tall > .m{width:100%}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .row.three{flex-wrap:wrap}
+  .row.three > .m{flex:1 1 100%}
+  .name{letter-spacing:-.05em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv.pre{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#">Nir Abta</a>
+    <span class="mid mono">Visual Communication Designer</span>
+    <nav class="mono" aria-label="Main">
+      <a href="#projects" id="nav-work">Projects</a>
+      <a href="#about" id="nav-about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+
+<footer>
+  <div class="wrap foot mono">
+    <span>© <span id="yr">2026</span> Nir Abta</span>
+    <span>Visual Communication</span>
+    <button type="button" id="top">Back to top ↑</button>
+  </div>
+</footer>
+
+<script>
+const PROJECTS=[{"id": "toolkid", "slug": "toolkid", "title": "TOOLKID", "year": "2026", "disc": ["Product", "Branding", "Campaign"], "lead": "TOOLKID is a set of work and play tools for kids aged 5–8 that lets them build, dig, play and create outdoors, with no adult needed. The brand grew out of two values: independence and curiosity.", "body": ["Ages 5 to 8 are a critical window for exploration. It's when kids start creating and doing things on their own, and every small success carries real weight. We asked ourselves how to make a child feel truly independent, and arrived at three needs: no need for adults, free hands, and free imagination.", "Our goal was a product that gives kids a sense of power in their own hands. A power that comes from feeling capable and self-reliant, and that encourages them to experiment, take initiative and grow.", "The concept brings two worlds together. From the kid's world we took creativity, imagination, color and open, playful forms. From the adult world we took order, organization and personal responsibility. The result is a kit of real tools that feel like a game, offered in three formats: the belt, the set and the singles.", "The branding grows from the same idea. The name TOOLKID sits right between “Coolkid” and “Toolkit”, and the brand speaks to kids directly, with lines like “Toolkids don't need instructions.”"], "sections": [{"name": "Identity", "items": [{"src": "img/toolkid/IMG_7647.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7913_1.webp", "w": 1920, "h": 1080}, {"src": "img/toolkid/IMG_7934_1.webp", "w": 1920, "h": 1080}, {"v": "vid/toolkid-ending-slide.mp4", "w": 1080, "h": 608}]}, {"name": "Photography & Mockups", "items": [[{"src": "img/toolkid/IMG_7423.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7429.webp", "w": 1333, "h": 2000}], {"v": "vid/toolkid-cover-video.mp4", "w": 1080, "h": 608}, {"src": "img/toolkid/IMG_7483.webp", "w": 2000, "h": 1333}, {"src": "img/toolkid/IMG_7522.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7634.webp", "w": 1333, "h": 2000}, [{"src": "img/toolkid/IMG_7597.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7614.webp", "w": 1333, "h": 2000}], {"v": "vid/toolkid-belt-click-video.mp4", "w": 1080, "h": 608}, [{"src": "img/toolkid/IMG_7651.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7676.webp", "w": 1333, "h": 2000}], {"src": "img/toolkid/IMG_7757.webp", "w": 2000, "h": 1333}, {"src": "img/toolkid/IMG_7747.webp", "w": 1333, "h": 2000}, [{"src": "img/toolkid/IMG_7785.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7807.webp", "w": 1333, "h": 2000}, {"src": "img/toolkid/IMG_7813.webp", "w": 1333, "h": 2000}]]}, {"name": "Pop-Up Store", "items": [{"v": "vid/toolkid-popup-IMG_3922.mp4", "w": 720, "h": 1280}, [{"src": "img/toolkid/popup/2e1004f6-5d9.webp", "w": 1500, "h": 2000}, {"v": "vid/toolkid-popup-IMG_3930.mp4", "w": 720, "h": 1280}], [{"src": "img/toolkid/popup/IMG_1272.webp", "w": 1500, "h": 2000}, {"v": "vid/toolkid-popup-IMG_3927.mp4", "w": 720, "h": 1280}], [{"src": "img/toolkid/popup/IMG_1318.webp", "w": 1500, "h": 2000}, {"v": "vid/toolkid-popup-IMG_1302.mp4", "w": 720, "h": 1280}], {"src": "img/toolkid/popup/IMG_1385.webp", "w": 1125, "h": 2000}]}, {"name": "Motion", "items": [{"v": "vid/toolkid-meet-the-tools.mp4", "w": 1080, "h": 608}, {"v": "vid/toolkid-falling-tools.mp4", "w": 1080, "h": 608}]}], "cover": {"src": "img/toolkid/IMG_7647.webp", "w": 1333, "h": 2000}, "reel": {"src": "img/toolkid/IMG_7913_1.webp", "w": 1920, "h": 1080}, "collab": ["Noga Rosner", "Yasmin Gonen"]}, {"id": "ctrlc", "slug": "ctrl-c", "title": "CTRL+C", "year": "2025", "disc": ["Branding", "Packaging", "Product"], "lead": "CTRL+C is a coffee brand born from a desire to make the world better and to challenge today’s consumer culture. Its mission is to rescue “defective” coffee beans that are usually discarded and, through technology, community and bold branding, place them at the forefront of the coffee industry.", "body": ["To achieve this, CTRL+C seeks to stand apart from the traditional coffee world, offering a fresh visual identity that reflects its radical mindset and disruptive spirit, while shaping a new culture of coffee.", "The identity of CTRL+C draws inspiration from the worlds of technology and science, from cutting edge smartphones and cameras to advanced lab equipment and research environments. This aesthetic choice reflects the brand’s mindset of innovation and experimentation, while also expressing its ambition to harness scientific knowledge and existing technologies to craft high quality coffee from raw materials that are usually discarded.", "Another key element of the branding is the creation of a strong public discourse around the brand. CTRL+C aims to build a community that shares its values, and for this to succeed, the branding is designed to be striking and attention grabbing, with bold colors, clear typography, and a voice that is bold and unapologetic.", "To achieve this, products were created that look different, feel different, and deliver a unique experience within the world of coffee. The goal is to bring the customer closer to the product itself, allowing them to examine it with their eyes, feel it with their hands, and ultimately become part of it."], "cover": {"src": "img/ctrlc/01.webp", "w": 1409, "h": 2000}, "sections": [{"name": "Identity & Artwork", "items": [{"src": "img/ctrlc/05.webp", "w": 1414, "h": 2000}, {"src": "img/ctrlc/01.webp", "w": 1409, "h": 2000}, {"src": "img/ctrlc/08.webp", "w": 1414, "h": 2000}, [{"src": "img/ctrlc/02.webp", "w": 1409, "h": 2000}, {"src": "img/ctrlc/06.webp", "w": 1414, "h": 2000}], [{"src": "img/ctrlc/03.webp", "w": 1409, "h": 2000}, {"src": "img/ctrlc/07.webp", "w": 1414, "h": 2000}], {"src": "img/ctrlc/04.webp", "w": 1414, "h": 2000}]}, {"name": "Photography & Mockups", "items": [{"src": "img/ctrlc/10.webp", "w": 1125, "h": 2000}, {"src": "img/ctrlc/16.webp", "w": 1125, "h": 2000}, {"src": "img/ctrlc/32-h.webp", "w": 2000, "h": 2000}, [{"src": "img/ctrlc/18.webp", "w": 1125, "h": 2000}, {"src": "img/ctrlc/19.webp", "w": 1125, "h": 2000}], [{"src": "img/ctrlc/14.webp", "w": 1125, "h": 2000}, {"src": "img/ctrlc/15.webp", "w": 1125, "h": 2000}], {"src": "img/ctrlc/26.webp", "w": 1125, "h": 2000}, {"src": "img/ctrlc/34.webp", "w": 2000, "h": 2000}, [{"src": "img/ctrlc/37.webp", "w": 2000, "h": 2000}, {"src": "img/ctrlc/38.webp", "w": 2000, "h": 2000}]]}, {"name": "Social & UX/UI", "items": [{"v": "vid/ctrlc-screen.mp4", "w": 1600, "h": 982}]}], "reel": {"src": "img/ctrlc/01.webp", "w": 1409, "h": 2000}}, {"id": "swappers", "slug": "swappers", "title": "Swappers", "year": "2025", "disc": ["Event Branding", "Illustration"], "lead": "Swappers is a dating festival that offers a fresh and natural way to find love. Participants arrive in pairs, play fun games, and swap partners in each round, creating real connections without awkwardness or pressure. It’s a unique opportunity to meet new people through an interactive, lighthearted experience, and maybe even find the right one for you.", "body": ["My goal with the branding was to capture the fun, lighthearted, and humorous atmosphere that made this event so special: a space where people could meet potential partners in the most natural and genuine way, all within a short time and without any awkwardness.", "Another key goal was to attract a young, trendy, and confident crowd. Since the biggest challenge in an event like this is overcoming that initial hesitation, the branding had to feel bold, cool, and effortlessly fun, something that pulls people in rather than making them overthink it.", "With playful, witty copywriting and bold, bad-art-style illustrations, I set out to create a vibe that feels relaxed, inviting, and undeniably cool, one that makes people want to dive in and be part of the experience."], "cover": {"v": "vid/swappers-logo.mp4", "poster": "img/swappers/logo-poster.webp", "w": 1080, "h": 1080, "bg": "#4000ff", "fit": "contain"}, "sections": [{"name": "Identity", "items": [{"v": "vid/swappers-logo.mp4", "w": 1080, "h": 1080, "poster": "img/swappers/logo-poster.webp", "bg": "#4000ff"}, {"src": "img/swappers/poster.webp", "w": 1429, "h": 2000}]}, {"name": "Photography & Mockups", "items": [{"src": "img/swappers/08.webp", "w": 2000, "h": 1414}, {"src": "img/swappers/04.webp", "w": 1500, "h": 2000}, [{"src": "img/swappers/09.webp", "w": 2000, "h": 1414}, {"src": "img/swappers/24.webp", "w": 2000, "h": 1500}], [{"src": "img/swappers/23.webp", "w": 2000, "h": 1333}, {"src": "img/swappers/25.webp", "w": 2000, "h": 1333}], [{"src": "img/swappers/13.webp", "w": 1500, "h": 2000}, {"src": "img/swappers/01.webp", "w": 1500, "h": 2000}], [{"src": "img/swappers/12.webp", "w": 1500, "h": 2000}, {"src": "img/swappers/14.webp", "w": 1500, "h": 2000}], {"src": "img/swappers/07.webp", "w": 1500, "h": 2000}, [{"src": "img/swappers/05.webp", "w": 1500, "h": 2000}, {"src": "img/swappers/11.webp", "w": 1500, "h": 2000}, {"src": "img/swappers/26.webp", "w": 1500, "h": 2000}]]}, {"name": "Social", "items": [[{"src": "img/swappers/10.webp", "w": 988, "h": 1898}, {"v": "vid/swappers-screen.mp4", "w": 966, "h": 1576}], [{"v": "vid/swappers-bar.mp4", "w": 1080, "h": 1350}, {"v": "vid/swappers-hotdog.mp4", "w": 1080, "h": 1350}]]}], "reel": {"v": "vid/swappers-logo.mp4", "poster": "img/swappers/logo-poster.webp", "w": 1080, "h": 1080, "bg": "#4000ff", "fit": "contain"}}, {"id": "lastlonger", "slug": "last-longer", "title": "Last Longer", "year": "2025", "disc": ["Branding", "Packaging", "Campaign"], "lead": "", "body": [], "cover": {"src": "img/lastlonger/cover.webp", "w": 1600, "h": 2000}, "sections": [{"name": "Identity", "items": [{"src": "img/lastlonger/logo.webp", "w": 2000, "h": 1048}, {"src": "img/lastlonger/18.webp", "w": 1080, "h": 1080}]}, {"name": "Photography & Mockups", "items": [{"src": "img/lastlonger/31.webp", "w": 2000, "h": 1125}, {"src": "img/lastlonger/32.webp", "w": 2000, "h": 2000}, {"src": "img/lastlonger/33.webp", "w": 2000, "h": 2000}, {"src": "img/lastlonger/34.webp", "w": 2000, "h": 2000}, {"src": "img/lastlonger/03.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/04.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/05.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/06.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/07.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/08.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/09.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/10.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/11.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/12.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/13.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/14.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/16.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/17.webp", "w": 1080, "h": 1350}]}, {"name": "Social & UX/UI", "items": [{"v": "vid/lastlonger-screen.mp4", "w": 966, "h": 1914}, {"src": "img/lastlonger/19.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/20.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/21.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/22.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/23.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/24.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/25.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/26.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/27.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/28.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/29.webp", "w": 1080, "h": 1350}, {"src": "img/lastlonger/30.webp", "w": 1080, "h": 1350}]}], "reel": {"src": "img/lastlonger/25-h.webp", "w": 1350, "h": 1080}}, {"id": "echo", "slug": "echo-of-memory", "title": "Echo of Memory", "year": "2025", "disc": ["Editorial", "Print", "Research"], "lead": "“Echo of Memory” is a project that combines printed content, which is the main focus, with interactive digital content. It addresses the impact of music on Alzheimer’s patients, exploring themes of blur versus clarity, forgetting versus remembering, science versus emotion.", "body": ["The project “Echo of Memory” was created as part of my studies, where I was asked to find a scientific or research-based text related to music that interests me, and to add a secondary layer to it with a text of my choice. I was interested in creating a project that bridges scientific content with emotional content, which led to the idea of this project.", "In this project, I addressed the question, “How do you create a project that constantly speaks to duality?” Between blur and clarity, between science and emotion, between forgetting and remembering, and so on.", "The project takes the form of postcards. The format is designed to be scattered and reconnected, but it can also be lost within itself, creating a sense of confusion. However, each postcard features a line from a song, and if we follow it, we can see clearly the right path through the project.", "As part of the project, I interviewed 9 family members of Alzheimer’s patients. Through these conversations, I realized I needed to leave behind a memento: a letter from the family member to the patient, and a memento of the slowly disappearing person, in the form of a memory book that gathers the stories of all the patients.", "Each postcard tells a story of one connection, and is a small part of the larger article, which is also torn and unclear until we dive into the family connections and reconnect with them through poetry."], "cover": {"src": "img/echo/21.webp", "w": 1500, "h": 2000}, "sections": [{"name": "Printed Matter", "items": [{"src": "img/echo/29.webp", "w": 1500, "h": 2000}, {"src": "img/echo/21.webp", "w": 1500, "h": 2000}, [{"src": "img/echo/18.webp", "w": 1500, "h": 2000}, {"src": "img/echo/20.webp", "w": 1500, "h": 2000}], {"src": "img/echo/11.webp", "w": 1500, "h": 2000}, [{"src": "img/echo/08-h.webp", "w": 2000, "h": 1500}, {"src": "img/echo/09.webp", "w": 1500, "h": 2000}], {"src": "img/echo/06.webp", "w": 1500, "h": 2000}, {"src": "img/echo/35.webp", "w": 1500, "h": 2000}, [{"src": "img/echo/03.webp", "w": 1500, "h": 2000}, {"src": "img/echo/04.webp", "w": 1500, "h": 2000}, {"src": "img/echo/05.webp", "w": 1500, "h": 2000}], [{"src": "img/echo/34.webp", "w": 1500, "h": 2000}, {"src": "img/echo/31.webp", "w": 1500, "h": 2000}], [{"src": "img/echo/33.webp", "w": 1500, "h": 2000}, {"src": "img/echo/32.webp", "w": 1500, "h": 2000}], [{"src": "img/echo/12.webp", "w": 1500, "h": 2000}, {"src": "img/echo/01.webp", "w": 1500, "h": 2000}, {"src": "img/echo/36.webp", "w": 1500, "h": 2000}]]}], "reel": {"src": "img/echo/29.webp", "w": 1500, "h": 2000}}, {"id": "disappearing", "slug": "disappearing", "title": "Disappearing from the World", "year": "2024", "disc": ["Book Design", "Editorial"], "lead": "Book design focused on endangered species and extinct animals.", "body": [], "cover": {"src": "img/disappearing/02.webp", "w": 2000, "h": 2000}, "sections": [{"name": "Printed Matter", "items": [{"src": "img/disappearing/01.webp", "w": 2000, "h": 1740}, {"src": "img/disappearing/05.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/03.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/04.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/07.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/08.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/09.webp", "w": 2000, "h": 2000}, {"src": "img/disappearing/10.webp", "w": 2000, "h": 2000}]}], "reel": {"src": "img/disappearing/01.webp", "w": 2000, "h": 1740}}, {"id": "edo", "slug": "edo-era", "title": "Edo Era", "year": "2025", "disc": ["Illustration", "Editorial"], "lead": "", "body": [], "cover": {"src": "img/edo/01.webp", "w": 2000, "h": 1333}, "sections": [{"name": "Illustration", "items": [{"src": "img/edo/post-03.webp", "w": 1600, "h": 2000}, {"src": "img/edo/post-04.webp", "w": 1600, "h": 2000}, {"src": "img/edo/post-05.webp", "w": 1600, "h": 2000}, {"src": "img/edo/post-06.webp", "w": 1600, "h": 2000}]}, {"name": "Photography & Mockups", "items": [{"src": "img/edo/01.webp", "w": 2000, "h": 1333}, {"src": "img/edo/04.webp", "w": 1600, "h": 2000}, {"src": "img/edo/06.webp", "w": 1600, "h": 2000}, {"src": "img/edo/02.webp", "w": 2000, "h": 1333}, {"src": "img/edo/03.webp", "w": 2000, "h": 1333}, {"src": "img/edo/05.webp", "w": 1600, "h": 2000}]}], "reel": {"src": "img/edo/01.webp", "w": 2000, "h": 1333}}];
+document.documentElement.classList.add('js');
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const bySlug=Object.fromEntries(PROJECTS.map(p=>[p.slug,p]));
+const years=PROJECTS.map(p=>+p.year);
+
+function letters(word,start){return [...word].map((c,i)=>`<span class="ch" style="--i:${start+i}">${esc(c)}</span>`).join('')}
+
+function homeGrid(){
+  const disc=[...new Set(PROJECTS.flatMap(p=>p.disc))].filter(d=>['Branding','Editorial','Packaging','Illustration','Book Design'].includes(d));
+  return `<section class="view">
+  <div class="wrap hero">
+    <h1 class="name" aria-label="Nir Abta"><span class="w" aria-hidden="true">${letters('Nir',0)}</span><span class="w" aria-hidden="true">${letters('Abta',3)}</span></h1>
+    <div class="sub">
+      <p>I strive to create coherent brand experiences, built around the right concept.</p>
+      <div class="tags mono">${disc.map(d=>`<span class="tag">${esc(d)}</span>`).join('')}</div>
+    </div>
+  </div>
+  <div class="wrap grid" id="grid">
+    ${PROJECTS.map((p,i)=>`<a class="card" href="#${p.slug}">
+      <div class="ph rv" style="${p.cover.bg?'background:'+p.cover.bg:''}">${p.cover.v?`<video class="${p.cover.fit==='contain'?'contain':''}" src="${p.cover.v}" poster="${p.cover.poster}" autoplay muted loop playsinline aria-label="${esc(p.title)}"></video>`:`<img src="${p.cover.src}" alt="${esc(p.title)}" width="${p.cover.w}" height="${p.cover.h}" ${i>1?'loading="lazy"':''}>`}</div>
+      <div class="cap"><b>${esc(p.title)}</b><span class="mono">${esc(p.disc[0])} · ${p.year}</span></div></a>`).join('')}
+  </div></section>`;
+}
+
+/* home "reel": scroll through projects; the one in the middle grows. Left: names. Right: details. */
+const HOME_LAYOUT='reel'; // 'grid' = version 1
+function home(){ return HOME_LAYOUT==='reel'?homeReel():homeGrid() }
+function coverEl(p,eager){
+  const c=p.reel||p.cover;
+  return c.v?`<video src="${c.v}" poster="${c.poster}" autoplay muted loop playsinline aria-label="${esc(p.title)}" style="object-fit:${c.fit==='contain'?'contain':'cover'}"></video>`
+            :`<img src="${c.src}" alt="${esc(p.title)}" width="${c.w}" height="${c.h}" ${eager?'':'loading="lazy"'}>`;
+}
+function homeReel(){
+  return `<section class="view reel-page">
+  <div class="reel" id="grid" style="--n:${PROJECTS.length}">
+    <div class="wrap reel-stage">
+    <nav class="reel-l" aria-label="Projects">
+      <ol>${PROJECTS.map((p,i)=>`<li><a href="#${p.slug}" data-i="${i}" class="${i===0?'on':''}">${esc(p.title)}</a></li>`).join('')}</ol>
+    </nav>
+    <div class="reel-c"><div class="reel-track" id="reel-track">
+      ${PROJECTS.map((p,i)=>`<a class="reel-it${i===0?' on':''}" href="#${p.slug}" data-i="${i}" aria-label="${esc(p.title)}">
+        <span class="reel-n mono ${i%2?'r':'l'}">(${i+1})</span>
+        <span class="reel-ph" style="${(p.reel||p.cover).bg?'background:'+(p.reel||p.cover).bg:''}">${coverEl(p,i<2)}</span></a>`).join('')}
+    </div></div>
+    <aside class="reel-r" aria-live="polite"><div class="reel-r-in">
+      ${PROJECTS.map((p,i)=>`<div class="reel-d${i===0?' on':''}" data-i="${i}">
+        <dl class="mono"><div><dt>Discipline</dt><dd>${p.disc.map(esc).join(', ')}</dd></div><div><dt>Year</dt><dd>${p.year}</dd></div>${p.collab?`<div><dt>Collaboration</dt><dd>${p.collab.map(esc).join(', ')}</dd></div>`:''}</dl>
+        <a class="mono reel-go" href="#${p.slug}">View project →</a></div>`).join('')}
+    </div></aside>
+    </div>
+  </div></section>`;
+}
+let reelOff=null;
+function bindReel(){
+  reelOff&&reelOff();
+  const track=document.getElementById('reel-track'); if(!track) return;
+  const items=[...track.querySelectorAll('.reel-it')];
+  const names=[...document.querySelectorAll('.reel-l a')], dets=[...document.querySelectorAll('.reel-d')];
+  const desk=()=>!matchMedia('(max-width:900px)').matches;
+  let cur=0;
+  /* every item is placed with one transform (no layout work), so the motion stays smooth */
+  const layout=()=>{
+    if(!desk()){items.forEach(el=>{el.style.transform='';el.style.removeProperty('--inv')});return}
+    const W=track.clientWidth, SH=track.clientHeight, H=W*0.75;
+    const A=Math.min(1,SH*0.8/H), s=0.62*A, g=parseFloat(getComputedStyle(track).getPropertyValue('--g'))||20;
+    track.style.setProperty('--H',H+'px');
+    items.forEach((el,k)=>{const d=k-cur, sc=d===0?A:s;
+      const y=d===0?0:Math.sign(d)*(H*A/2+g+H*s/2+(Math.abs(d)-1)*(H*s+g));
+      el.style.transform=`translate3d(0,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
+      el.style.setProperty('--inv',(1/sc).toFixed(3));});
+  };
+  const set=i=>{ i=Math.max(0,Math.min(items.length-1,i)); if(i===cur&&track.style.getPropertyValue('--H')) return false; cur=i;
+    items.forEach((el,k)=>el.classList.toggle('on',k===i));
+    names.forEach((el,k)=>el.classList.toggle('on',k===i));
+    dets.forEach((el,k)=>el.classList.toggle('on',k===i)); layout(); return true; };
+  const step=d=>{const n=Math.max(0,Math.min(items.length-1,cur+d)); if(n===cur) return false; set(n); return true};
+  /* one gesture = one project. A trackpad's inertia tail is ignored until a new gesture starts */
+  /* a gesture ends only when the wheel goes quiet; a long scroll or its inertia never moves more than one project */
+  let lockUntil=0,lastT=0,consumed=false,stepT=0,low=1e9;
+  const onWheel=e=>{ if(!desk()||!document.body.contains(track)) return;
+    e.preventDefault(); if(document.querySelector('.splash')) return;
+    const v=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX; const m=Math.abs(v); if(!m) return;
+    const now=performance.now(), gap=now-lastT; lastT=now;
+    if(gap>160) consumed=false;
+    else if(consumed){ low=Math.min(low,m);
+      /* a clear new flick while the old inertia is still dying out */
+      if(now-stepT>900&&low<8&&m>40&&m>low*6) consumed=false; }
+    if(consumed||now<lockUntil||m<4) return;
+    if(step(v>0?1:-1)){consumed=true;stepT=now;low=1e9;lockUntil=now+850} };
+  const onKey=e=>{ if(!desk()||!document.body.contains(track)||e.target.closest('input,textarea')) return;
+    const k={ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1,Home:-99,End:99}[e.key]; if(!k) return;
+    e.preventDefault(); const now=performance.now(); if(now<lockUntil) return;
+    if(Math.abs(k)===99) set(k>0?items.length-1:0); else step(k); lockUntil=now+450; };
+  let ty=null;
+  const onTS=e=>{ty=e.touches[0].clientY};
+  const onTE=e=>{ if(ty===null||!desk()) return; const dy=ty-e.changedTouches[0].clientY; ty=null; if(Math.abs(dy)>40) step(dy>0?1:-1); };
+  const onR=()=>layout();
+  addEventListener('wheel',onWheel,{passive:false}); addEventListener('keydown',onKey); addEventListener('resize',onR);
+  addEventListener('touchstart',onTS,{passive:true}); addEventListener('touchend',onTE,{passive:true});
+  document.documentElement.classList.add('lockhome');
+  reelOff=()=>{removeEventListener('wheel',onWheel);removeEventListener('keydown',onKey);removeEventListener('resize',onR);
+    removeEventListener('touchstart',onTS);removeEventListener('touchend',onTE);document.documentElement.classList.remove('lockhome');reelOff=null};
+  names.forEach(a=>a.addEventListener('click',e=>{ if(!desk()) return; e.preventDefault(); set(+a.dataset.i); }));
+  track.style.removeProperty('--H'); set(0);
+  document.fonts&&document.fonts.ready.then(()=>document.body.contains(track)&&layout());
+}
+
+/* splash: shown once, when the site opens on the home page */
+let splashShown=false;
+function runSplash(){
+  if(splashShown) return; splashShown=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el=document.createElement('div'); el.className='splash'; el.setAttribute('aria-hidden','true');
+  el.innerHTML=`<div class="splash-bg"></div><div class="splash-in">
+    <div class="name" id="sp-name"><span class="nm" id="sp-nm"><span class="w">${letters('Nir',0)}</span><span class="w">${letters('Abta',3)}</span></span></div>
+    <p class="splash-sub">I strive to create coherent brand experiences, built around the right concept.</p></div>`;
+  document.body.appendChild(el); document.body.classList.add('splashing');
+  const name=el.querySelector('#sp-name'), nm=el.querySelector('#sp-nm'), brand=document.querySelector('.bar .brand');
+  const fit=()=>{ name.style.setProperty('--fit','100px'); const w=nm.getBoundingClientRect().width; name.style.removeProperty('--fit');
+    const inner=el.querySelector('.splash-in').clientWidth-2*parseFloat(getComputedStyle(el.querySelector('.splash-in')).paddingLeft);
+    name.style.setProperty('--fit',Math.min(100*inner*0.75/w, innerHeight*0.42).toFixed(2)+'px'); };
+  fit();
+  let flown=false; const timers=[];
+  const fly=()=>{ if(flown) return; flown=true; timers.forEach(clearTimeout);
+    const r=nm.getBoundingClientRect(), b=brand.getBoundingClientRect(), s=b.width/r.width;
+    nm.style.transform=`translate(${(b.left-r.left).toFixed(1)}px,${(b.top+(b.height-r.height*s)/2-r.top).toFixed(1)}px) scale(${s.toFixed(4)})`;
+    el.classList.add('fly');
+    setTimeout(()=>{document.body.classList.remove('splashing')},1060);
+    setTimeout(()=>el.remove(),1150); };
+  timers.push(setTimeout(()=>el.classList.add('sub-on'),1300));
+  timers.push(setTimeout(fly,3000));
+  el.addEventListener('click',fly);
+  addEventListener('keydown',function k(){removeEventListener('keydown',k);fly()});
+  document.fonts&&document.fonts.ready.then(()=>{ if(!flown) fit(); });
+}
+
+function mediaEl(m,eager){
+  if(m.v) return `<video src="${m.v}" ${m.poster?`poster="${m.poster}"`:''} width="${m.w}" height="${m.h}" autoplay muted loop playsinline preload="metadata" aria-label="Project video"></video>`;
+  return `<img src="${m.src}" alt="" width="${m.w}" height="${m.h}" ${eager?'':'loading="lazy"'} decoding="async">`;
+}
+function justified(list,cls){
+  return `<div class="row ${cls} rv">${list.map(m=>`<div class="m" style="--ar:${(m.w/m.h).toFixed(4)};${m.bg?'background:'+m.bg:''}">${mediaEl(m)}</div>`).join('')}</div>`;
+}
+/* pack items into justified rows: wide items alone, others in rows of 2-3 */
+function pack(items){
+  const out=[]; let cur=[], sum=0;
+  const flush=()=>{ if(!cur.length) return;
+    if(cur.length===1&&cur[0].w/cur[0].h<1.5) out.push(justified(cur,'solo tall c'));
+    else out.push(justified(cur,cur.length===3?'three':'')); cur=[]; sum=0; };
+  for(const m of items){
+    if(Array.isArray(m)){flush(); out.push(justified(m,m.length===3?'three':'')); continue}
+    const ar=m.w/m.h;
+    if(ar>=1.5){flush(); out.push(justified([m],'solo')); continue}
+    cur.push(m); sum+=ar;
+    if(sum>=2.3||cur.length===3) flush();
+  }
+  flush(); return out.join('');
+}
+function projectSections(p){
+  const i=PROJECTS.indexOf(p), nx=PROJECTS[(i+1)%PROJECTS.length];
+  const essay=p.body.length?`<div class="wrap essay"><span class="lab mono">About the project</span><div class="txt">${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}</div></div>`:'';
+  const secs=p.sections.map((sc,si)=>{
+    let items=sc.items, hero='';
+    if(si===0){const h=items[0]; hero=`<div class="p-hero" style="--ar:${(h.w/h.h).toFixed(4)};${h.bg?'background:'+h.bg:''}">${mediaEl(h,true)}</div>`; items=items.slice(1)}
+    return `<section class="wrap p-sec">
+      <div class="sec-h"><h2>${esc(sc.name)}</h2><span class="mono">${pad(si+1)}</span></div>
+      <div class="media">${hero}${pack(items)}</div>
+    </section>${si===0?essay:''}`;
+  }).join('');
+  return `<article class="view">
+  <div class="wrap p-head">
+    <p class="mono" style="margin:0 0 18px;color:var(--mute)">${pad(i+1)} / ${pad(PROJECTS.length)}</p>
+    <h1 class="p-title">${esc(p.title)}</h1>
+    <div class="p-meta mono">
+      <dl><dt>Year</dt><dd>${p.year}</dd></dl>
+      <dl><dt>Discipline</dt><dd>${p.disc.map(esc).join('<br>')}</dd></dl>
+      ${p.lead?`<p class="p-lead" style="text-transform:none;font-family:var(--body);letter-spacing:-.012em">${esc(p.lead)}</p>`:''}
+    </div>
+  </div>
+  ${secs}
+  <div class="wrap"><a class="next" href="#${nx.slug}">
+    <div class="lab mono"><span>Next project</span><span>${pad(PROJECTS.indexOf(nx)+1)}</span></div>
+    <div class="nt"><h2>${esc(nx.title)}</h2><img src="${nx.cover.poster||nx.cover.src}" alt="" loading="lazy" style="${nx.cover.bg?'object-fit:contain;background:'+nx.cover.bg:''}"></div>
+  </a></div></article>`;
+}
+
+
+/* split layout: details + texts on the left (sticky), images scroll on the right */
+const LAYOUT='split'; // 'sections' = previous stacked layout
+function project(p){ return LAYOUT==='split'?projectSplit(p):projectSections(p) }
+function projectSplit(p){
+  const i=PROJECTS.indexOf(p), nx=PROJECTS[(i+1)%PROJECTS.length];
+  const imgs=p.sections.map((sc,si)=>`<div class="sp-sec">
+      <div class="sp-lab mono"><span>${esc(sc.name)}</span><span>(${pad(si+1)})</span></div>
+      ${sc.items.map(m=>Array.isArray(m)?justified(m,m.length===3?'three':''):`<div class="sp-m rv" style="${m.bg?'background:'+m.bg:''}">${mediaEl(m,si===0)}</div>`).join('')}
+    </div>`).join('');
+  return `<article class="view">
+  <div class="wrap split">
+    <aside class="sp-l">
+      <div class="sp-in">
+        <h1 class="sp-title">${esc(p.title)}</h1>
+        <div class="sp-bottom">
+        <div class="sp-details">
+          <h2>Project details</h2>
+          <dl>
+            <div><dt>Discipline</dt><dd>${p.disc.map(esc).join('<br>')}</dd></div>
+            <div><dt>Year</dt><dd>${p.year}</dd></div>
+            ${p.collab?`<div><dt>Collaboration</dt><dd>${p.collab.map(esc).join('<br>')}</dd></div>`:''}
+          </dl>
+        </div>
+        <div class="sp-texts" data-step="1">
+          ${p.lead?`<p class="sp-lead sp-t1">${esc(p.lead)}</p>`:''}
+          ${p.body.length?`<div class="sp-body sp-t2">${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}
+        </div>
+        </div>
+      </div>
+    </aside>
+    <div class="sp-r">${imgs}${p.body.length?`<div class="sp-body sp-end"><span class="mono">About the project</span>${p.body.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:''}<a class="sp-next" href="#${nx.slug}"><span class="mono">Next project</span><b>${esc(nx.title)} →</b></a></div>
+  </div></article>`;
+}
+
+/* reveal for media below the fold only */
+let io;
+function reveal(){
+  io&&io.disconnect();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  const vh=innerHeight;
+  document.querySelectorAll('.rv').forEach(el=>{
+    if(el.getBoundingClientRect().top>vh*0.9){el.classList.add('pre');io.observe(el)}
+  });
+  setTimeout(()=>document.querySelectorAll('.rv.pre').forEach(el=>{ if(el.getBoundingClientRect().top<innerHeight){el.classList.remove('pre')} }),1600);
+}
+
+const ABOUT={
+  email:"nirabta123@gmail.com",
+  likes:["Branding","UX/UI","Print"],
+  tools:[["Illustrator","Vector"],["Photoshop","Image"],["InDesign","Layout"],["After Effects","Motion"],["Premiere","Video"],["Figma","UX/UI"],["AI tools","Everything else"]]
+};
+function about(){
+  const A=ABOUT;
+  return `<article class="view about">
+  <div class="wrap ab-top">
+    <figure class="ab-ph"><img src="img/about/nir.webp" alt="Nir smiling in the sun" width="1200" height="1500"></figure>
+    <div class="ab-intro">
+      <h1 class="ab-hi">Hi, I’m Nir<span class="wave" aria-hidden="true">.</span></h1>
+      <p class="ab-lead">Brand and visual designer.</p>
+      <div class="ab-body">
+        <p>I’m a visual communication designer, graduated from Shenkar College of Engineering, Design and Art.</p>
+        <p>My favorite part of the work is finding the concept that fits a brand best, the one idea everything else grows from, and then searching for the visual answers that bring it to life.</p>
+        <p>I love clean, precise layouts and carefully crafted typography. At the same time, I enjoy stepping outside that and trying new, more experimental directions. Branding and UX/UI are where I get most excited.</p>
+        <p>I pick things up fast, I’m happy working on my own, and I’m at my best with a good team around me.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="ab-love" aria-label="I love ${A.likes.join(', ')}">
+    <span class="love-i" aria-hidden="true">I love</span>
+    <span class="love-w" aria-hidden="true"><span id="love-word" style="${LOVE_FONTS[0].replace(/"/g,'&quot;')}">${esc(A.likes[0])}</span></span>
+  </div></div>
+  <div class="wrap"><section class="ab-tools">
+    <h2>My toolbox</h2>
+    <ul>${A.tools.map(([t,k])=>`<li><span>${esc(t)}</span><span class="mono">${esc(k)}</span></li>`).join('')}</ul>
+  </section></div>
+  <div class="wrap"><div class="ab-contact">
+    <p class="ab-say">Got a project, an idea, or just want to say hi?</p>
+    <a class="ab-mail" href="mailto:${A.email}">${A.email}</a>
+    <button type="button" class="ab-copy mono" id="copy-mail">Copy email</button>
+  </div></div></article>`;
+}
+const LOVE_FONTS=[
+  'font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;font-size:1.05em',
+  'font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;letter-spacing:-.02em;font-size:1.08em',
+  'font-family:"Bodoni Moda",serif;font-style:italic;font-weight:700;letter-spacing:-.03em'
+];
+let loveTimer=0;
+function startLove(){
+  clearInterval(loveTimer);
+  const el=document.getElementById('love-word'); if(!el) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let w=0;
+  loveTimer=setInterval(()=>{
+    if(!document.body.contains(el)){clearInterval(loveTimer);return}
+    el.classList.add('out');
+    setTimeout(()=>{
+      w=(w+1)%ABOUT.likes.length;
+      el.textContent=ABOUT.likes[w]; el.setAttribute('style',LOVE_FONTS[w]);
+      el.classList.remove('out'); el.classList.add('in'); void el.offsetWidth; el.classList.remove('in');
+    },280);
+  },1800);
+}
+let textsOff=null;
+function bindTexts(){
+  textsOff&&textsOff();
+  const box=document.querySelector('.sp-texts'); if(!box||!box.querySelector('.sp-t2')||!box.querySelector('.sp-t1')) return;
+  const secs=document.querySelectorAll('.sp-r .sp-sec');
+  const trig=secs[1]||document.querySelectorAll('.sp-r .sp-m, .sp-r .row')[3];
+  if(!trig) return;
+  const on=()=>{ if(!document.body.contains(box)){off();return}
+    const st=trig.getBoundingClientRect().top<innerHeight*0.55?'2':'1';
+    if(box.dataset.step!==st||!box.style.height){box.dataset.step=st; box.style.height=box.querySelector('.sp-t'+st).offsetHeight+'px'} };
+  addEventListener('resize',()=>{box.style.height='';on()});
+  const off=()=>{removeEventListener('scroll',on);textsOff=null};
+  addEventListener('scroll',on,{passive:true}); textsOff=off; on();
+}
+function bindCopy(){
+  const b=document.getElementById('copy-mail'); if(!b) return;
+  b.addEventListener('click',()=>{
+    const done=()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy email',1800)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.ab-mail'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected, press ⌘C'};
+    try{navigator.clipboard.writeText(ABOUT.email).then(done,sel)}catch(e){sel()}
+  });
+}
+
+/* ---------- page transition: directional slide (Projects ← → About, matching the nav order) ---------- */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;
+async function playTransition(dir, render){
+  if(busy||matchMedia('(prefers-reduced-motion: reduce)').matches){render();return}
+  busy=true; app.style.setProperty('--dir',dir);
+  app.classList.add('slide-out'); await wait(420); render();
+  app.classList.remove('slide-out'); toTop(); app.classList.add('slide-in'); await wait(560); app.classList.remove('slide-in');
+  busy=false;
+}
+let lastView=null;
+
+try{history.scrollRestoration='manual'}catch(e){}
+function toTop(){
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  const l=document.querySelector('.sp-l'); if(l) l.scrollTop=0;
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const p=bySlug[h];
+  const isAbout=h==='about';
+  const view=p?'project':isAbout?'about':'home';
+  const render=()=>{
+    reelOff&&reelOff();
+    if(p){app.innerHTML=project(p);document.title=p.title+' · Nir Abta';toTop();bindTexts()}
+    else if(isAbout){app.innerHTML=about();document.title='About · Nir Abta';toTop();bindCopy();startLove()}
+    else{
+      app.innerHTML=home();document.title='Nir Abta Portfolio';toTop();bindReel();if(!lastView||lastView==='home')runSplash();
+    }
+    document.body.classList.toggle('home',view==='home');
+    const nw=document.getElementById('nav-work'), na=document.getElementById('nav-about');
+    view==='home'?nw.setAttribute('aria-current','page'):nw.removeAttribute('aria-current');
+    isAbout?na.setAttribute('aria-current','page'):na.removeAttribute('aria-current');
+    requestAnimationFrame(reveal);
+  };
+  const swap=lastView&&lastView!==view&&(view==='about'||lastView==='about');
+  lastView=view;
+  swap?playTransition(isAbout?1:-1,render):render();
+}
+addEventListener('hashchange',route);
+route();
+
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.classList.toggle('scrolled',scrollY>8),{passive:true});
+document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+
+</body></html>
